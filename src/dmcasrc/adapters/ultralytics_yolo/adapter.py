@@ -20,7 +20,8 @@ class UltralyticsYoloAdapter:
     project_id = "ultralytics_yolo"
 
     def version(self) -> str:
-        return "0.1.0"
+        from dmcasrc._version import VERSION
+        return VERSION
 
     scope = staticmethod(scope)
     discover_graph = staticmethod(discover_graph)

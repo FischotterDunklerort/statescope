@@ -120,8 +120,12 @@ def execute(case, adapter=None):
                 native_calls=calls,state=fields(m),queries=queries)
 
 if __name__=="__main__":
-    folder=Path(__file__).resolve().parent
-    protocol=json.loads((folder/"protocol.json").read_text())
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("protocol", type=Path, help="Native schedule JSON with a cases array")
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    protocol=json.loads(args.protocol.read_text(encoding="utf8"))
     from sklearn.linear_model import _stochastic_gradient as native_sgd
     original_dataset=native_sgd.make_dataset
     original_kernel=native_sgd._get_plain_sgd_function
@@ -152,6 +156,7 @@ if __name__=="__main__":
         rows.append(row)
     assert all(row["source_truth"]==ref["source"] for row,ref in zip(rows,protocol["cases"]))
     assert not any(k=="audit" or k.startswith("dmcasrc") for k in sys.modules)
-    (folder/"native_reference.json").write_text(json.dumps(rows,indent=2),encoding="utf8")
+    with args.output.open("x", encoding="utf8") as stream:
+        json.dump(rows, stream, indent=2)
     print("Native schedules",len(rows),"protocol source truth retained; native entry observations recorded")
 

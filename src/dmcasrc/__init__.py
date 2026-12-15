@@ -1,4 +1,4 @@
-"""Public API for DM-CASRC.
+"""Public API for StateScope.
 
 Only five primary entry points are exposed here.  Detailed result and adapter
 types remain available from their responsibility-specific modules.

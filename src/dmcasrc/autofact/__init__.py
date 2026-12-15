@@ -1,4 +1,4 @@
-"""Low-intrusion runtime fact capture for DM-CASRC supplementary experiments.
+"""Low-intrusion runtime fact capture for StateScope supplementary experiments.
 
 Importing this package does not import optional ML frameworks or alter global
 instrumentation.  Framework hooks are installed only by an explicit

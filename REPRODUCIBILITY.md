@@ -12,10 +12,24 @@ python -m pip check
 
 The first command prepares the wheelhouse and can run on a network-enabled machine. Building the source offline also requires setuptools 77.0.3 or later and wheel. The validation uses setuptools 80.9.0 and wheel 0.45.1.
 
-## Execute the reviewer checks
+## Check the installed software
 
-Run `python reproducibility/quick/run.py` and then `python reproducibility/quick/verify.py` from the repository root. The default exercises four synthetic cases. Table 8 and Table 16 are reported as `NOT RUN` in this mode. Run `python -m unittest discover -s tests -v` for the separate regression suite.
+```text
+python -m statescope --version
+python examples/listing_1.py
+python reproducibility/quick/run.py
+python reproducibility/quick/verify.py
+```
 
-Use `--output PATH` for a fresh output directory on a repeat and pass it to the verifier. To also recompute the archived results, use `python reproducibility/quick/run.py --archive PATH --output quick-with-archive` and then `python reproducibility/quick/verify.py quick-with-archive`. The archive must be separately available and authorized for local use. A required raw record that is absent produces `NOT AVAILABLE` and a nonzero exit code.
+The default output directory is quick-output. For repeat runs choose a fresh directory with --output and pass it to verify.py. With pytest installed, run python -m pytest -q tests from the source root.
 
-The [full instructions](reproducibility/full/run_instructions.md) and [paper map](reproducibility/evidence/PAPER_TO_ARTIFACT_MAP.md) describe the archived experiments. The [readiness report](RELEASE_READINESS_REPORT.md) summarizes the staged verification.
+## Check the study
+
+Extract StateScope_Supplementary_Material.zip into a sibling directory named StateScope_Supplementary_Material. The path after --archive must contain evidence/ and 6.4_cost/.
+
+```text
+python reproducibility/quick/run.py --archive ../StateScope_Supplementary_Material --output study-check
+python reproducibility/quick/verify.py study-check
+```
+
+Run python verify.py in the supplement root for its broader offline checks. To train the forecasting models follow the [time-series guide](reproducibility/timeseries/README.md). For graph fixtures see the [optional replay guide](reproducibility/full/run_instructions.md). Consult the [experiment index](reproducibility/evidence/PAPER_TO_ARTIFACT_MAP.md) before comparing performance across environments.

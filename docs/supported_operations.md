@@ -1,6 +1,6 @@
 # Supported operations
 
-The contracts target scikit-learn 1.8.0. Table 3 and Section 4.2 of the manuscript report support at the level of a configuration and intended use. The 61 operation profiles exercise fitted-source checks under a specific schedule. Exposure was confirmed on 46 profiles in each exposed schedule, and isolation on 44 in the clean schedule. The counts reflect the different evidence requirements for exposure and isolation.
+The contracts target scikit-learn 1.8.0. Table A1 and Section 6.1 of the manuscript report support at the level of a configuration and intended use. The 61 operation profiles exercise fitted-source checks under a specific schedule. Exposure was confirmed on 46 profiles in each exposed schedule, and isolation on 44 in the clean schedule. The counts reflect the different evidence requirements for exposure and isolation.
 
 | Operation or component | Reviewed boundary |
 |---|---|

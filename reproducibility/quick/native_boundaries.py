@@ -6,7 +6,7 @@ from sklearn.linear_model import SGDClassifier
 from sklearn.ensemble import GradientBoostingClassifier,GradientBoostingRegressor
 import sklearn.linear_model._stochastic_gradient as sg
 from unittest.mock import patch
-R=Path(__file__).resolve().parents[2];N=R/'outputs/statescope-sqj-submission-integration/submission-v3.0'
+R = Path(__file__).resolve().parents[2]
 def snapshot(m):
     return {k:np.asarray(getattr(m,k)).tolist() for k in ['coef_','intercept_','t_','classes_','n_estimators_','train_score_'] if hasattr(m,k)}
 def execute(case,audit=None):
@@ -57,11 +57,10 @@ def main():
     cases=['sgd-zero-gradient','sgd-zero-weight','boosting-no-growth','boosting-new-labels-no-growth','boosting-regression-no-growth','boosting-growth']
     # Entire reference is frozen before importing the auditor.
     native={case:execute(case) for case in cases}
-    dest=N/'verification/native-participation'
-    dest.mkdir(exist_ok=True)
+    dest=R/'verification/native-participation'
+    dest.mkdir(parents=True, exist_ok=False)
     if (dest/'native.json').exists():raise RuntimeError('Preserve prior native run')
     (dest/'native.json').write_text(json.dumps(native,indent=2),encoding='utf-8')
-    sys.path[:0]=[str(R),str(R/'outputs/statescope-sqj-lifecycle-revision/runtime')]
     from statescope import Audit
     outputs={}
     for case in cases:

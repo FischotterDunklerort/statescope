@@ -26,8 +26,8 @@ def main():
     p.add_argument("--archive", type=Path, required=True, help="Authorized local evidence directory.")
     p.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
-    if version("statescope") != "0.1.2":
-        p.error("Install StateScope 0.1.2 before replaying the frozen plan.")
+    if version("statescope") != "0.1.4":
+        p.error("Install StateScope 0.1.4 before replaying the frozen plan.")
     common = ModuleType("common")
     common.OUT = a.archive
     common.SITE = Path(statescope.__file__).resolve().parent.parent

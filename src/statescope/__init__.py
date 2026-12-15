@@ -10,9 +10,6 @@ from pathlib import Path
 _base = Path(__file__).resolve().parent.parent
 _implementation = _base / "audit.py"
 if not _implementation.is_file():
-    # Source-checkout support; an installed wheel uses its adjacent audit.py.
-    _implementation = _base / "outputs/statescope-sqj-lifecycle-revision/runtime/audit.py"
-if not _implementation.is_file():
     raise ImportError("StateScope implementation is missing; reinstall the complete package")
 sys.path.insert(0, str(_implementation.parent))
 _audit = importlib.import_module("audit")
@@ -25,6 +22,6 @@ Audit = _audit.Audit
 from dmcasrc.autofact.provenance_continuity import EvidenceArchive, EvidenceHandle, ContinuityError
 from dmcasrc.autofact.persistence import ProvenanceStore
 
-__version__ = "0.1.2"
+from dmcasrc._version import VERSION as __version__
 __all__ = ["Audit", "EvidenceArchive", "EvidenceHandle", "ContinuityError", "ProvenanceStore"]
 

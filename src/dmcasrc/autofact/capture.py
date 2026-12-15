@@ -3,7 +3,7 @@
 AutoFact intentionally observes operations and provenance only.  It does not
 assign PASS/VIOLATION, map benchmark fault identifiers, or make claim-release
 decisions.  Those remain the responsibility of the executable-contract layer
-and the existing DM-CASRC audit core.
+and the existing StateScope audit core.
 """
 
 from __future__ import annotations
@@ -131,6 +131,7 @@ class AutoFactCapture:
         track_row_membership: bool = False,
         test_partition_role: str | None = None,
         state_fingerprints: bool = True,
+        discovery: str = "full",
     ) -> None:
         if not isinstance(run_id, str) or not run_id:
             raise ValueError("run_id must be a non-empty string.")
@@ -144,6 +145,8 @@ class AutoFactCapture:
         if test_partition_role not in {None, "assessment", "validation"}:
             raise ValueError("test_partition_role must be assessment, validation, or None")
         self.track_row_membership = track_row_membership
+        self.discovery = discovery
+        self._registered_hooks: set = set()
         self.source_coverage = 'legacy'
         self.test_partition_role = test_partition_role
         self.state_fingerprints = bool(state_fingerprints)
@@ -644,6 +647,8 @@ class AutoFactCapture:
                 replacement = available_if(descriptor.check)(wrapped)
         setattr(owner, name, replacement)
         self._patches.append((owner, name, restore))
+        if self.discovery == "registered_only" and drop_first_arg:
+            self._registered_hooks.add(wrapped)
         return True
 
     def _register(self, framework: str, observers: list[str], detail: str | None = None) -> None:
@@ -1140,20 +1145,26 @@ class AutoFactCapture:
             models += (DummyClassifier,DummyRegressor,DecisionTreeClassifier,DecisionTreeRegressor)
             transforms += (KBinsDiscretizer,)
             self._instrument_safe_indexing(observers)
-            # Enumerate the same public API candidates as the retained census.
-            # Observation does not confer a receiver-operation contract.
-            from sklearn.utils import all_estimators
-            extra_models=[]; extra_transforms=[]
-            for _, cls in all_estimators():
+            if self.discovery == "registered_only":
+                from .registered_discovery import registered_candidates
+                candidates = registered_candidates()
+            else:
+                # Observation does not confer a receiver-operation contract.
+                from sklearn.utils import all_estimators
+                candidates = (cls for _, cls in all_estimators())
+            for cls in candidates:
                 try:
                     parameters=inspect.signature(cls).parameters
                     candidate=callable(getattr(cls,'partial_fit',None)) or 'warm_start' in parameters
                 except (TypeError,ValueError):
                     continue
                 if candidate:
-                    (extra_transforms if callable(getattr(cls,'transform',None)) else extra_models).append(cls)
-            transforms=tuple(dict.fromkeys((*transforms,*extra_transforms)))
-            models=tuple(dict.fromkeys((*models,*extra_models)))
+                    if callable(getattr(cls, 'transform', None)):
+                        transforms += (cls,)
+                    else:
+                        models += (cls,)
+            transforms=tuple(dict.fromkeys(transforms))
+            models=tuple(dict.fromkeys(models))
         if self.track_row_membership:
             from sklearn.impute import SimpleImputer
             from sklearn.preprocessing import OneHotEncoder
@@ -1221,6 +1232,9 @@ class AutoFactCapture:
         ):
             observers.append(f"{split_label}.split")
         self._register("sklearn", observers)
+        if self.discovery == "registered_only":
+            from .registered_discovery import guard_uncovered_calls
+            guard_uncovered_calls(self)
 
     def _instrument_pandas(self) -> None:
         observers: list[str] = []
@@ -1366,6 +1380,7 @@ class AutoFactCapture:
             else:
                 setattr(owner, name, original)
         self._started = False
+        self._registered_hooks.clear()
 
     def observe_return_mapping(
         self,

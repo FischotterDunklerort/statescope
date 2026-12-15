@@ -1,4 +1,4 @@
-"""Small re-executions of manuscript fixtures on the installed v0.1.2 runtime."""
+"""Small re-executions of manuscript fixtures against the installed StateScope runtime."""
 from copy import deepcopy
 from pathlib import Path
 from runpy import run_path
@@ -91,9 +91,9 @@ def purpose():
     }, {"baseline": before, "counter_edit": after, "seed": 71}
 
 
-def h2():
+def retained_origin():
     native = primary("retained_counter")
-    with Audit(boundary="H2 synthetic fit boundary") as audit:
+    with Audit(boundary="Retained counter fit boundary") as audit:
         class Adapter(StrictInputs):
             bind = StrictInputs.bind_members
 

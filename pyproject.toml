@@ -4,7 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "statescope"
-version = "0.1.2"
+version = "0.1.4"
+readme = "README.md"
 description = "Auditing retained training-state provenance under reviewed ML operation contracts"
 authors = [{name = "SIQI LI"}]
 license = "Apache-2.0"
@@ -20,6 +21,9 @@ dependencies = [
   "psutil>=5.9",
 ]
 
+
+[project.optional-dependencies]
+timeseries = ["statsmodels==0.14.5", "patsy==1.0.1"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}

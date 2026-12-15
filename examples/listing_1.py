@@ -6,7 +6,7 @@ from statescope import Audit, EvidenceArchive
 X, y = make_classification(60, 4, n_redundant=0, random_state=7)
 t, e, yt, ye = X[:40], X[40:], y[:40], y[40:]
 excluded = e
-# The v0.1.2 API uses 'assessment' for the excluded rows.
+# The v0.1.4 API uses 'assessment' for the excluded rows.
 query = dict(assessment=excluded, purpose='prediction')
 
 with TemporaryDirectory(dir='.') as path:

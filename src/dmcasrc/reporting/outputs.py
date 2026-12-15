@@ -67,7 +67,7 @@ def _candidate_node_labels(value: Any) -> str:
 
 def _render_markdown(payload: dict[str, Any]) -> str:
     lines = [
-        "# DM-CASRC Audit Report",
+        "# StateScope Audit Report",
         "",
         f"Contract: `{payload['contract_version']}`",
         "",

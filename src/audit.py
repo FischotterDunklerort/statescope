@@ -104,13 +104,17 @@ class Audit:
     @property
     def witness_authorization(self):
         return True
-    def __init__(self,*,boundary=None,cache=False,source_coverage='strict'):
+    def __init__(self,*,boundary=None,cache=False,source_coverage='strict',discovery='full'):
         if source_coverage not in {'strict', 'legacy'}:
             raise ValueError('source_coverage must be strict or legacy')
+        if discovery not in {'full', 'registered_only'}:
+            raise ValueError('discovery must be full or registered_only')
+        self.discovery=discovery
         self.source_coverage=source_coverage
         self.boundary=boundary;self.cache=bool(cache);self._cache={};self.cache_hits=0;self.cache_misses=0;self._epoch=0
     def __enter__(self):
-        self.capture=AutoFactCapture(track_row_membership=True,test_partition_role='assessment')
+        self.capture=AutoFactCapture(track_row_membership=True,test_partition_role='assessment',
+                                     discovery=self.discovery)
         self.capture.source_coverage=self.source_coverage
         self.capture._witness_enabled=self.witness_authorization
         self.capture.__enter__();self.coverage=CoverageGuard(self.capture);self.coverage.__enter__();return self

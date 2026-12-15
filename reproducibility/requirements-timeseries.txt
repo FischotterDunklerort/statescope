@@ -1,0 +1,3 @@
+-r requirements-quick.txt
+statsmodels==0.14.5
+patsy==1.0.1

@@ -3,7 +3,7 @@
 This module deliberately has no pandas, NumPy, scikit-learn, or joblib import.
 The runtime observer imports those packages only when a caller explicitly
 starts instrumentation.  Keeping the event vocabulary framework-neutral lets
-the existing DM-CASRC core remain import-isolated from vendor dependencies.
+the existing StateScope core remain import-isolated from vendor dependencies.
 """
 
 from __future__ import annotations

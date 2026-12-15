@@ -1,7 +1,7 @@
 """Evidence-only mappings from Ultralytics-native facts to frozen semantics.
 
 The rules identify canonical obligation/layer mappings. They never inspect an
-outcome and never assert PASS/VIOLATION/claim status; the DM-CASRC core owns
+outcome and never assert PASS/VIOLATION/claim status; the StateScope core owns
 that evaluation.
 """
 

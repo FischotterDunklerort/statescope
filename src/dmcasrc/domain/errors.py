@@ -1,4 +1,4 @@
-"""Shared domain exceptions for DM-CASRC."""
+"""Shared domain exceptions for StateScope."""
 
 from __future__ import annotations
 

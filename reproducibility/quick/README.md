@@ -1,7 +1,10 @@
-# Quick Reproduction
+# Quick checks
 
-From the repository root, run `python reproducibility/quick/run.py` and `python reproducibility/quick/verify.py` using the installed environment. The default runs Parts A and B offline and reports Part C as `NOT RUN`. An explicit `--archive PATH` adds the archived checks. The archive is outside the public source package. Choose a fresh output directory on a repeat and pass that directory to the verifier.
+Follow the [commands](../../REPRODUCIBILITY.md) from the source root. The four core checks exercise Listing 1, zero-weight solver participation, a counter edit and the omission of a verified origin after fitting. These examples illustrate individual mechanisms.
 
-Part A runs Listing 1. Part B examines the zero-weight native call, a purpose-specific state check, and the H2 dependency. In H2 the fit is held fixed while origin evidence is withdrawn. Part C reads archived records to recompute the Table 8 results and Table 16 comparisons. It checks the saved arrays and evidence with the recorded outputs. It does not repeat the performance campaign.
+With --archive pointing to the extracted supplement, two additional checks run.
 
-The runner saves `quick_results.json`, `quick_report.md`, `execution_environment.json`, `verification.log`, and per-case JSON evidence. The expected outcomes in `expected/manuscript.json` support the checks. A failure retains the observed result.
+* Table 7 counts PASS, VIOLATION and UNKNOWN in that order. It matches five votes per query, checks explicit graph agreement, and selects one complete prediction per history. The final predictions form a subset of all queries.
+* Table 14 reports median peak MiB, interquartile range, paired median difference in MiB and paired median ratio. Pairing uses the same dataset and block. The native row has zero difference and unit ratio.
+
+Read quick_report.md for individual statuses, quick_results.json for expected and observed values, execution_environment.json for dependencies and thread limits, and evidence/ for case details. In core mode the saved-record checks are skipped. The optional native_boundaries.py script writes six native controls under verification/native-participation in a fresh source tree.

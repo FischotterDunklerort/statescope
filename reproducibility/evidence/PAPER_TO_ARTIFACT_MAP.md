@@ -1,31 +1,26 @@
-# Paper-to-Artifact Map
+# StateScope experiment index
 
-The locations refer to the 32-page StateScope_SQJ_Revised.pdf. The machine-readable map gives the per-study data, settings, runner, aggregation input, expectation and status. Paths beginning with examples, reproducibility or tests refer to this repository. Other paths refer to separately held archives. The authorized local replay dataset contains published-results, table16 and the frozen graph inputs. The remaining study paths refer to the broader private evidence archive.
+**StateScope: Contract-Based Runtime Auditing of Training-Source Isolation in scikit-learn Models**
 
-| Manuscript | Experiment | Status and scope |
+Use section and table labels to locate results across layouts. Software paths start at the source root. Record paths start at the extracted StateScope_Supplementary_Material directory. The [quick runner](../quick/README.md) accepts that directory with --archive.
+
+| Paper | Software or method | Supplementary records and interpretation |
 |---|---|---|
-| Listing 1, p. 3 | Fitted-state retention and replacement | Re-executed and verified |
-| §3.5 and §4.2.1, pp. 9–11 | Operation profile coverage and SGD sweep | Archived; full rerun pending |
-| §4.2.2, Table 4, p. 12 | Native construction boundaries | SGD zero-weight re-executed and verified |
-| §4.2.2, Table 5, p. 13 | Purpose-aware interventions | Selected SGD check re-executed and verified |
-| §4.2.3, Table 6, p. 13 | Parameter imports | Archived; rerun pending |
-| §4.2.3, p. 13 | Bounded specification conformance | Archived; rerun pending |
-| §4.2.4, p. 14 | Complete histories | Archived; rerun pending |
-| §4.2.4, p. 14 | Producer coverage | Staged regression subset re-executed and verified |
-| §4.2.5, pp. 14–15 | Structured and generated graph checks and wrong edges | Re-executed and verified against the archive |
-| §4.3.1, Table 7, p. 15 | Representative incomplete histories | H2 re-executed and verified |
-| §4.3.2, Table 8, p. 16 | Native-reference rule comparison | Recomputed and verified |
-| §4.3.2, Table 8, p. 16 | Coverage and abstention causes | Coverage recomputed and verified; cause assignments archived |
-| §4.4.1, Table 9, p. 17 | Reviews | Archived; full workflow rerun pending |
-| §4.4.1, Table 9, p. 17 | Churn | Archived; rerun pending |
-| §4.4.1, Table 10, pp. 17–18 | Taxi | Archived; rerun pending |
-| §4.4.1, Table 9, p. 17 | Reuters | Archived; rerun pending |
-| §4.4.2, Table 9, pp. 17–18 | Dask | Archived; rerun pending |
-| §4.4.2, Table 9, pp. 17–18 | STREAMLINE | Archived; rerun pending |
-| §4.4.3, Table 11, p. 19 | Matched post-training evidence omission | Archived; rerun pending |
-| §4.4.4, Table 12, p. 19 | External tools and common controlled cases | Archived; rerun pending |
-| §4.5.1, Tables 13–14, pp. 20–21 | End-to-End Benchmark and uncached queries | Archived; timing rerun pending |
-| §4.5.2, Table 15, pp. 21–23 | Staged Scaling Benchmark | Archived; timing rerun pending |
-| §4.5.3, Table 16, pp. 23–24 | Cold-Start Optimization Benchmark | Recomputed and verified; timing rerun pending |
+| Listing 1 | examples/listing_1.py | Run directly. Retain earlier state, replace it, then remove and recover its record. |
+| Sections 3–4, Tables 1–4, Figures 1–2 | docs/supported_operations.md, src/audit.py, src/dmcasrc/autofact/ | evidence/methods/Formal_Operation_Semantics.md and evidence/methods/replay/native_checks.py describe the contracts and native checks. The figures illustrate the model. |
+| Section 5, Table 5 | Study design | evidence/README.md explains the units. Derived queries share histories. |
+| Section 6.1, Table 6 and S3 | reproducibility/quick/native_boundaries.py runs selected controls | 6.1_sources/Additional_controls.md, boundary.json, byte_controls.txt and finite_bounds.txt under 6.1_sources/ cover separate probes. |
+| Appendix A, Tables A1–A3 | docs/supported_operations.md and the zero-weight quick case | evidence/base/replication/verified_raw_profiles/ and evidence/base/retained_records/contracts/ contain the profile and native tests. |
+| Section 6.2.1, Table 7 | C-coverage | evidence/input/historical_path_results.csv and matched_baseline_results.csv in the same directory. Compare evidence/recount/coverage.csv. |
+| Section 6.2.1, Table 8 | Supplement verify.py | evidence/recount/cross_tab.csv and seven_queries.csv distinguish intervention status and query selection. |
+| Section 6.2.2, Table 9 | B-purpose illustrates the counter change | evidence/controlled/paired_history_rows.json and evidence/recount/matched_recovery.csv contain the paired observations. |
+| Section 6.2.3, Table 10 | Supplement check_results.py | 6.2_history/recorder.txt covers 123 queries from 27 histories. The final predictions are a subset. |
+| Section 6.2.4, S4 | Follow 6.2_history/transfer/README.md | The transfer runner reads the wheel inside StateScope-0.1.4.zip. Keep that filename beside the supplementary README.md. |
+| Section 6.3.1, Table 11 | python -m statescope.reproduce_timeseries --output temporal-run.json | Compare 6.3_workflows/temporal.json. The 108 cutoff queries are included in the 648 policy queries. |
+| Section 6.3.2, Table 12 | Archived workflow outcomes | evidence/base/retained_records/public_workflows/ contains the selected records. Full executions require the original inputs. |
+| Section 6.3.3, Table 13 | Supplement evidence/recount.py | evidence/results/common_histories.json and extension_histories.json in the same directory cover external comparisons. |
+| Section 6.4, Table 14 | C-memory | 6.4_cost/linux/runs.jsonl contains 90 Debian processes. Use 6.4_cost/linux_rss.py on Linux for fresh measurements. |
+| Figure 3 and Appendix B, Tables B1–B2, Figure B1 | WSL2 performance and scaling | Start with evidence/performance/matched_summary.json and evidence/README.md for the scaling records. Keep Debian and WSL2 measurements separate. |
+| S1–S2 | Phase and persistence measurements | evidence/Supplementary_Tables/main.pdf describes the two measurement protocols. |
 
-The original and independent-history studies have different denominators. Derived queries may share a trained model. The 43,216 bounded graph configurations supply operation facts to the decision engine. The structured graph archive contains 660 total checks, of which 20 inject a wrong-version edge. The separately supplied manuscript correction clarifies this denominator.
+Run python verify.py from the supplement root to check saved records. See evidence/PROVENANCE.md for collection environments. Recounting does not repeat training or timing. The [time-series guide](../timeseries/README.md) covers fresh forecasting runs.

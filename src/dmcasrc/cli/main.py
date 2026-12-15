@@ -227,7 +227,7 @@ def _audit(args: argparse.Namespace) -> int:
     ):
         # Report has been written above; surface a stable, machine-readable code.
         print(
-            f"dmcasrc[CLAIM_GATE_BLOCKED]: one or more claims were blocked; "
+            f"StateScope[CLAIM_GATE_BLOCKED]: one or more claims were blocked; "
             f"audit report written to {args.output}",
             file=sys.stderr,
         )
@@ -274,7 +274,7 @@ def _scan(args: argparse.Namespace) -> int:
         for decision in report.claim_decisions
     ):
         print(
-            f"dmcasrc[CLAIM_GATE_BLOCKED]: one or more claims were blocked; "
+            f"StateScope[CLAIM_GATE_BLOCKED]: one or more claims were blocked; "
             f"audit report written to {args.output}",
             file=sys.stderr,
         )
@@ -307,7 +307,7 @@ def _trace(args: argparse.Namespace) -> int:
         for decision in report.claim_decisions
     ):
         print(
-            f"dmcasrc[CLAIM_GATE_BLOCKED]: one or more claims were blocked; "
+            f"StateScope[CLAIM_GATE_BLOCKED]: one or more claims were blocked; "
             f"audit report written to {args.output}",
             file=sys.stderr,
         )
@@ -347,10 +347,11 @@ def _common(parser: argparse.ArgumentParser) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="dmcasrc",
+        prog="statescope",
         description="Candidate-level evidence-contract audit system.",
     )
-    parser.add_argument("--version", action="version", version="dmcasrc 0.1.0")
+    from dmcasrc._version import VERSION
+    parser.add_argument("--version", action="version", version="StateScope " + VERSION)
     commands = parser.add_subparsers(dest="command", required=True)
     validate = commands.add_parser("validate", help="validate graph, ledger, claims, and artifacts")
     _common(validate)
@@ -407,7 +408,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return int(args.handler(args))
     except CliFailure as exc:
         print(
-            f"dmcasrc[{exc.code}]: {exc.detail}",
+            f"StateScope[{exc.code}]: {exc.detail}",
             file=sys.stderr,
         )
         return int(exc.exit_code)
@@ -415,7 +416,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return int(exc.code) if exc.code is not None else 1
     except Exception as exc:
         print(
-            f"dmcasrc[INTERNAL_ERROR]: "
+            f"StateScope[INTERNAL_ERROR]: "
             f"{type(exc).__name__}: {exc}",
             file=sys.stderr,
         )
